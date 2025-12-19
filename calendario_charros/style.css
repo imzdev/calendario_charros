@@ -1,0 +1,76 @@
+:root {
+    --bg: #05070a;
+    --card: #0f172a;
+    --input-bg: #000000;
+    --primary: #6366f1;
+    --accent: #f43f5e;
+    --text: #f8fafc;
+    --text-muted: #64748b;
+}
+
+body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; }
+.container { padding: 20px; max-width: 1400px; margin: auto; }
+.hidden { display: none !important; }
+.text-gradient { background: linear-gradient(90deg, #818cf8, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+
+/* CALENDARIO GRID */
+.year-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+.month-name { color: var(--primary); font-weight: 800; text-align: center; margin-bottom: 10px; text-transform: uppercase; font-size: 0.9rem; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+
+/* CELDAS DE DÍA */
+.day { 
+    aspect-ratio: 1; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 0.75rem; 
+    color: #4b5563; 
+    position: relative; 
+    z-index: 5; /* Texto arriba */
+}
+
+/* EL CÍRCULO DE COLOR (DETRÁS) */
+.has-activity::before { 
+    content: ''; 
+    position: absolute; 
+    width: 32px; 
+    height: 32px; 
+    border-radius: 50%; 
+    z-index: -1; /* Forzamos que vaya detrás del número */
+}
+
+.has-activity {
+    color: white !important;
+    font-weight: 900;
+    cursor: pointer;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+}
+
+.dot-completada::before { 
+    background-color: var(--primary); 
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+}
+
+.dot-paseo::before { 
+    background-color: #10b981; 
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+}
+
+.day-photo { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; z-index: 10; cursor: pointer; }
+
+/* PANEL ADMIN */
+.admin-centered-view { display: flex; justify-content: center; align-items: center; min-height: 80vh; }
+.admin-card { background: var(--card); padding: 30px; border-radius: 20px; width: 100%; max-width: 400px; border: 1px solid #1e293b; }
+.input-group { margin-bottom: 15px; }
+.input-group label { display: block; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 5px; }
+input, select, textarea { width: 100%; padding: 10px; background: #000; border: 1px solid #1e293b; color: #fff; border-radius: 8px; box-sizing: border-box; }
+.btn-action { background: var(--primary); color: #fff; border: none; padding: 12px; width: 100%; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+/* MODAL */
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal-content { background: var(--card); padding: 30px; border-radius: 20px; text-align: center; border: 1px solid #334155; max-width: 300px; }
+.btn-confirm-alt { background: transparent; border: 1px solid var(--text-muted); color: #fff; padding: 8px 20px; border-radius: 8px; margin-top: 15px; cursor: pointer; }
+
+footer { text-align: center; padding: 80px 20px; opacity: 0.5; font-size: 0.8rem; }
+footer a { color: var(--text); text-decoration: none; border-bottom: 1px dashed var(--primary); }

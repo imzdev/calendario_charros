@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALENDARIO LOS CHARROS</title>
+    <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1RJKiKAkjwZH7IB1_PzLFI9RPca8cpYHR">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main id="view-colaborador" class="container">
+        <header class="main-header">
+            <h1>Calendario <span class="text-gradient">© 2026</span></h1>
+            <p>Cumpleaños • Completadas • Paseos</p>
+        </header>
+        <div id="year-grid" class="year-grid"></div>
+    </main>
+
+    <main id="view-admin" class="container hidden admin-centered-view">
+        <div class="admin-card">
+            <header class="admin-card-header">
+                <h1 class="panel-title">Panel <span class="text-gradient">Admin</span></h1>
+                <button onclick="toggleView('colaborador')" class="btn-exit">← Volver</button>
+            </header>
+
+            <form id="event-form">
+                <input type="hidden" id="event-id-hidden">
+                <div class="input-group">
+                    <label>Tipo de Evento</label>
+                    <select id="event-type" onchange="togglePhotoInput()">
+                        <option value="cumple">🎂 Cumpleaños</option>
+                        <option value="completada">🌭 Completada (Morado)</option>
+                        <option value="paseo">🏝️ Paseo (Verde)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Nombre</label>
+                    <input type="text" id="event-name" required>
+                </div>
+                <div id="photo-input-group" class="input-group">
+                    <label>Foto (ej: agustin.webp)</label>
+                    <input type="text" id="event-photo">
+                </div>
+                <div class="input-group">
+                    <label>Fecha</label>
+                    <input type="date" id="event-date" min="2026-01-01" max="2026-12-31" required>
+                </div>
+                <div class="input-group">
+                    <label>Info Extra</label>
+                    <textarea id="event-info" rows="2"></textarea>
+                </div>
+                <button type="submit" class="btn-action">Guardar en Navegador</button>
+            </form>
+
+            <div class="admin-list">
+                <h3>Eventos del Navegador</h3>
+                <div id="event-list-container"></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="event-modal" class="modal hidden" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div id="modal-body"></div>
+            <button class="btn-confirm-alt" onclick="closeModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <div id="login-modal" class="modal hidden" onclick="closeLoginModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h2 class="text-gradient">Acceso Restringido</h2>
+            <input type="password" id="admin-pass-input" placeholder="Contraseña">
+            <button class="btn-action" style="margin-top:15px" onclick="validateAdmin()">Entrar</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 • <a href="#" onclick="openLoginModal()">Administración</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
